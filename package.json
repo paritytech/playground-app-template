@@ -30,12 +30,12 @@
   "_comment_overrides": "@polkadot-api/json-rpc-provider override is a workaround for an upstream packaging bug (mirrors what product-sdk's monorepo does). The Host API is @parity/truapi, pulled in transitively via product-sdk-host; app code imports the host types/helpers from @parity/product-sdk-host, which re-exports them from @parity/truapi. product-sdk-host@0.21 pins truapi ^0.17 — the truapi codec-2 handshake — so the host container must speak codec 2 as well (older hosts are codec 1; if connect hangs on 'Polkadot host is not ready', check the host build's codec before pinning packages back). ws pinned ^8.21.0 to clear GHSA-96hv-2xvq-fx4p (DoS) in transitive smoldot/@polkadot deps; drop once upstream ranges move past it. Both overrides are duplicated under `pnpm.overrides` because pnpm ignores npm's top-level `overrides` — without the copy, `pnpm install` resolves ws@8.20.0 and the CVE stays open for forks that use pnpm.",
   "overrides": {
     "@polkadot-api/json-rpc-provider": "^0.2.0",
-    "ws": "^8.21.0"
+    "ws": "^8.23.1"
   },
   "pnpm": {
     "overrides": {
       "@polkadot-api/json-rpc-provider": "^0.2.0",
-      "ws": "^8.21.0"
+      "ws": "^8.23.1"
     }
   },
   "devDependencies": {
